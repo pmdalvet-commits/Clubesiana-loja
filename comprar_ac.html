@@ -7,9 +7,24 @@
 </head>
 <body>
   <h1>Comprar: Antiguidade Clubesiano</h1>
+  <p>📍 <strong>Entregas exclusivas em Goiana - PE</strong></p>
   <p>⚠️ Pagamento na entrega: <strong>5 J$</strong> (se não tiver na hora, volta ao estoque).</p>
 
-  <input type="text" id="nickname" placeholder="Digite seu nickname">
+  <input type="text" id="nickname" placeholder="Digite seu nickname"><br><br>
+  
+  <select id="bairro">
+    <option value="">-- Escolha seu bairro em Goiana --</option>
+    <option value="Centro">Centro</option>
+    <option value="Nova Goiana">Nova Goiana</option>
+    <option value="Flexeiras">Flexeiras</option>
+    <option value="Baldo do Rio">Baldo do Rio</option>
+    <option value="Ponta de Pedras">Ponta de Pedras</option>
+    <option value="Carne de Vaca">Carne de Vaca</option>
+    <option value="Catuama">Catuama</option>
+    <option value="Tejucupapo">Tejucupapo</option>
+  </select>
+  <br><br>
+
   <button onclick="pedir()">Confirmar Compra</button>
   <p id="msg"></p>
   <br>
@@ -17,13 +32,32 @@
 
   <script>
     function pedir() {
-      if (!nickname.value) return alert("Digite seu nickname!");
-      fetch("http://localhost:8080", {
+      if (!nickname.value || !bairro.value) {
+        return alert("Digite seu nickname e selecione seu bairro!");
+      }
+      msg.innerText = "Verificando localização e enviando pedido...";
+
+      const pedidoCompleto = `Antiguidade Clubesiano (Bairro: ${bairro.value})`;
+
+      fetch("https://cut-vertical-bridge-enterprises.trycloudflare.com", {
         method: "POST",
-        body: `nickname=${encodeURIComponent(nickname.value)}&compra=Antiguidade Clubesiano`
+        body: `nickname=${encodeURIComponent(nickname.value)}&compra=${encodeURIComponent(pedidoCompleto)}`
+      })
+      .then((resposta) => {
+        if (resposta.status === 403) {
+          msg.innerText = "Desculpe! A loja entrega apenas em Pernambuco (Goiana).";
+          return;
+        }
+        if (resposta.ok) {
+          let d = new Date(Date.now() + 5 * 86400000).toLocaleDateString("pt-BR");
+          msg.innerText = `Pedido feito para ${bairro.value}! Possível chegada: ${d}. Separe os 5 J$!`;
+        } else {
+          msg.innerText = "Erro ao processar o pedido.";
+        }
+      })
+      .catch(() => {
+        msg.innerText = "Erro: A loja está offline no momento!";
       });
-      let d = new Date(Date.now() + 5 * 86400000).toLocaleDateString("pt-BR");
-      msg.innerText = `Pedido feito! Possível chegada: ${d}. Separe os 5 J$!`;
     }
   </script>
 </body>
