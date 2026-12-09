@@ -2,22 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Comprar Antiguidade Clubesiano</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprar - Antiguidade Clubesiano</title>
 </head>
 <body>
   <h1>Comprar: Antiguidade Clubesiano</h1>
-  <p>AVISO: Pagamento na entrega: <strong>5 J$</strong> (se não tiver na hora, volta ao estoque).</p>
+  <p>⚠️ Pagamento na entrega: <strong>5 J$</strong> (se não tiver na hora, volta ao estoque).</p>
 
-  <input type="text" id="nick" placeholder="Seu nick Clubesiano">
-  <button onclick="pedir()">Confirmar</button>
+  <input type="text" id="nickname" placeholder="Digite seu nickname">
+  <button onclick="pedir()">Confirmar Compra</button>
   <p id="msg"></p>
   <br>
-  <a href="index.html">Voltar para a loja</a>
+  <a href="index.html"><h4>Voltar para a loja</h4></a>
 
   <script>
     function pedir() {
-      if (!nick.value) return alert("Digite seu nick!");
-      fetch("http://localhost:8080", { method: "POST", body: `nome=${nick.value}&item=Antiguidade Clubesiano` });
+      if (!nickname.value) return alert("Digite seu nickname!");
+      fetch("http://localhost:8080", {
+        method: "POST",
+        body: `nickname=${encodeURIComponent(nickname.value)}&compra=Antiguidade Clubesiano`
+      });
       let d = new Date(Date.now() + 5 * 86400000).toLocaleDateString("pt-BR");
       msg.innerText = `Pedido feito! Possível chegada: ${d}. Separe os 5 J$!`;
     }
