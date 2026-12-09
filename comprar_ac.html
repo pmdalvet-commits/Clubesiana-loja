@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Comprar Antiguidade Clubesiano</title>
+</head>
+<body>
+  <h1>Comprar: Antiguidade Clubesiano</h1>
+  <p>AVISO: Pagamento na entrega: <strong>5 J$</strong> (se não tiver na hora, volta ao estoque).</p>
+
+  <input type="text" id="nick" placeholder="Seu nick Clubesiano">
+  <button onclick="pedir()">Confirmar</button>
+  <p id="msg"></p>
+  <br>
+  <a href="index.html">Voltar para a loja</a>
+
+  <script>
+    function pedir() {
+      if (!nick.value) return alert("Digite seu nick!");
+      fetch("http://localhost:8080", { method: "POST", body: `nome=${nick.value}&item=Antiguidade Clubesiano` });
+      let d = new Date(Date.now() + 5 * 86400000).toLocaleDateString("pt-BR");
+      msg.innerText = `Pedido feito! Possível chegada: ${d}. Separe os 5 J$!`;
+    }
+  </script>
+</body>
+</html>
